@@ -15,173 +15,240 @@
       <div class="container header-content">
         <a class="brand" href="#inicio">J & J</a>
 
-        <nav class="main-navigation" aria-label="Navegação principal">
-          <a href="#historia">Nossa história</a>
-          <a href="#galeria">Galeria</a>
-          <a href="#evento">O evento</a>
-          <a href="#presenca">Presença</a>
-        </nav>
+          <nav class="main-navigation" aria-label="Navegação principal">
+            <div class="tabs" role="tablist" aria-label="Conteúdo do site">
+              <button
+                class="tab-button is-active"
+                id="tab-home-button"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="tab-home-panel"
+                tabindex="0"
+                data-tab-button="home"
+              >
+                Início
+              </button>
+
+              <button
+                class="tab-button"
+                id="tab-gifts-button"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="tab-gifts-panel"
+                tabindex="-1"
+                data-tab-button="gifts"
+              >
+                Lista de presentes
+              </button>
+            </div>
+          </nav>
       </div>
     </header>
 
     <main>
-      <section class="hero-section" id="inicio">
-        <div class="hero-content">
-          <p class="eyebrow">Estamos nos casando</p>
+      <div
+        id="tab-home-panel"
+        role="tabpanel"
+        aria-labelledby="tab-home-button"
+        data-tab-panel="home"
+      >
+        <section class="hero-section" id="inicio">
+          <div class="hero-content">
+            <p class="eyebrow">Estamos nos casando</p>
 
-          <h1 data-couple-name>Johnny & Julie</h1>
+            <h1 data-couple-name>Johnny & Julie</h1>
 
-          <p class="hero-message" data-hero-message>
-            Vamos celebrar o amor juntos!
-          </p>
+            <p class="hero-message" data-hero-message>
+              Vamos celebrar o amor juntos!
+            </p>
 
-          <p class="event-date" data-event-date>
-            16 de abril de 2028 às 16h.
-          </p>
+            <p class="event-date" data-event-date>
+              16 de abril de 2028 às 16h.
+            </p>
 
-          <div class="countdown-card">
-            <span class="countdown-label">Faltam</span>
-            <strong data-countdown>Calculando...</strong>
+            <div class="countdown-card">
+              <span class="countdown-label">Faltam</span>
+              <strong data-countdown>Calculando...</strong>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section class="section story-section" id="historia">
-        <div class="container narrow-container">
-          <p class="eyebrow">Um pouco de nós</p>
-          <h2 data-story-title>Nossa história</h2>
-          <p data-story-text></p>
-        </div>
-      </section>
-      <section class="section gallery-section" id="galeria">
+        <section class="section story-section" id="historia">
+          <div class="container narrow-container">
+            <p class="eyebrow">Um pouco de nós</p>
+            <h2 data-story-title>Nossa história</h2>
+            <p data-story-text></p>
+          </div>
+        </section>
+        <section class="section gallery-section" id="galeria">
+          <div class="container">
+            <p class="eyebrow">Momentos especiais</p>
+
+            <h2>Um pouco da nossa história</h2>
+
+            <p class="section-introduction">
+              Cada momento ao lado de vocês torna essa história ainda mais especial.
+            </p>
+
+            <div class="gallery-grid">
+              <figure class="gallery-item gallery-item-large">
+                <img
+                  src="/images/gallery/foto-01.jpg"
+                  alt="Johnny e Julie juntos"
+                  loading="lazy"
+                />
+              </figure>
+
+              <figure class="gallery-item">
+                <img
+                  src="/images/gallery/foto-02.jpg"
+                  alt="Johnny e Julie em um momento especial"
+                  loading="lazy"
+                />
+              </figure>
+
+              <figure class="gallery-item">
+                <img
+                  src="/images/gallery/foto-03.jpg"
+                  alt="Momento especial do casal"
+                  loading="lazy"
+                />
+              </figure>
+
+              <figure class="gallery-item">
+                <img
+                  src="/images/gallery/foto-04.jpg"
+                  alt="Johnny e Julie sorrindo"
+                  loading="lazy"
+                />
+              </figure>
+
+              <figure class="gallery-item gallery-item-wide">
+                <img
+                  src="/images/gallery/foto-05.jpg"
+                  alt="Momento marcante da história do casal"
+                  loading="lazy"
+                />
+              </figure>
+
+              <figure class="gallery-item">
+                <img
+                  src="/images/gallery/foto-06.jpg"
+                  alt="Johnny e Julie celebrando juntos"
+                  loading="lazy"
+                />
+              </figure>
+            </div>
+          </div>
+        </section>
+        <section class="section event-section" id="evento">
+          <div class="container">
+            <p class="eyebrow">Anote na agenda</p>
+            <h2>O evento</h2>
+
+            <div class="event-grid">
+              <article class="event-card">
+                <h3>Cerimônia</h3>
+                <p data-ceremony-location></p>
+                <p data-city></p>
+              </article>
+
+              <article class="event-card">
+                <h3>Festa</h3>
+                <p data-party-location></p>
+                <p data-city></p>
+              </article>
+            </div>
+
+            <a
+              class="button"
+              data-map-link
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ver localização
+            </a>
+          </div>
+        </section>
+
+        <section class="section presence-section" id="presenca">
+          <div class="container narrow-container">
+            <p class="eyebrow">Esperamos você</p>
+            <h2>Confirme sua presença</h2>
+
+            <form class="presence-form">
+              <label for="guest-name">Nome completo</label>
+              <input
+                id="guest-name"
+                name="guestName"
+                type="text"
+                required
+                placeholder="Digite seu nome"
+              />
+
+              <label for="guest-email">E-mail</label>
+              <input
+                id="guest-email"
+                name="guestEmail"
+                type="email"
+                required
+                placeholder="Digite seu e-mail"
+              />
+
+              <label for="guest-answer">Você poderá comparecer?</label>
+              <select id="guest-answer" name="guestAnswer" required>
+                <option value="">Selecione uma opção</option>
+                <option value="yes">Sim, estarei presente</option>
+                <option value="no">Infelizmente, não poderei comparecer</option>
+              </select>
+
+              <button class="button" type="submit">
+                Confirmar presença
+              </button>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <div
+        id="tab-gifts-panel"
+        role="tabpanel"
+        aria-labelledby="tab-gifts-button"
+        data-tab-panel="gifts"
+        hidden
+        >
+      <section class="section gifts-section">
         <div class="container">
-          <p class="eyebrow">Momentos especiais</p>
+          <p class="eyebrow">Com carinho</p>
 
-          <h2>Um pouco da nossa história</h2>
+          <h1>Lista de presentes</h1>
 
           <p class="section-introduction">
-            Cada momento ao lado de vocês torna essa história ainda mais especial.
+            A presença de vocês será o nosso maior presente.
+            Caso desejem nos presentear, selecionamos algumas
+            opções especiais.
           </p>
 
-          <div class="gallery-grid">
-            <figure class="gallery-item gallery-item-large">
-              <img
-                src="/images/gallery/foto-01.jpg"
-                alt="Johnny e Julie juntos"
-                loading="lazy"
-              />
-            </figure>
-
-            <figure class="gallery-item">
-              <img
-                src="/images/gallery/foto-02.jpg"
-                alt="Johnny e Julie em um momento especial"
-                loading="lazy"
-              />
-            </figure>
-
-            <figure class="gallery-item">
-              <img
-                src="/images/gallery/foto-03.jpg"
-                alt="Momento especial do casal"
-                loading="lazy"
-              />
-            </figure>
-
-            <figure class="gallery-item">
-              <img
-                src="/images/gallery/foto-04.jpg"
-                alt="Johnny e Julie sorrindo"
-                loading="lazy"
-              />
-            </figure>
-
-            <figure class="gallery-item gallery-item-wide">
-              <img
-                src="/images/gallery/foto-05.jpg"
-                alt="Momento marcante da história do casal"
-                loading="lazy"
-              />
-            </figure>
-
-            <figure class="gallery-item">
-              <img
-                src="/images/gallery/foto-06.jpg"
-                alt="Johnny e Julie celebrando juntos"
-                loading="lazy"
-              />
-            </figure>
-          </div>
-        </div>
-      </section>
-      <section class="section event-section" id="evento">
-        <div class="container">
-          <p class="eyebrow">Anote na agenda</p>
-          <h2>O evento</h2>
-
-          <div class="event-grid">
-            <article class="event-card">
-              <h3>Cerimônia</h3>
-              <p data-ceremony-location></p>
-              <p data-city></p>
-            </article>
-
-            <article class="event-card">
-              <h3>Festa</h3>
-              <p data-party-location></p>
-              <p data-city></p>
-            </article>
-          </div>
-
-          <a
-            class="button"
-            data-map-link
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
+          <p
+            class="gifts-status"
+            data-gifts-status
+            role="status"
+            aria-live="polite"
           >
-            Ver localização
-          </a>
+            Carregando presentes...
+          </p>
+
+          <div
+            class="gifts-grid"
+            data-gifts-list
+          ></div>
         </div>
       </section>
+    </div>
 
-      <section class="section presence-section" id="presenca">
-        <div class="container narrow-container">
-          <p class="eyebrow">Esperamos você</p>
-          <h2>Confirme sua presença</h2>
-
-          <form class="presence-form">
-            <label for="guest-name">Nome completo</label>
-            <input
-              id="guest-name"
-              name="guestName"
-              type="text"
-              required
-              placeholder="Digite seu nome"
-            />
-
-            <label for="guest-email">E-mail</label>
-            <input
-              id="guest-email"
-              name="guestEmail"
-              type="email"
-              required
-              placeholder="Digite seu e-mail"
-            />
-
-            <label for="guest-answer">Você poderá comparecer?</label>
-            <select id="guest-answer" name="guestAnswer" required>
-              <option value="">Selecione uma opção</option>
-              <option value="yes">Sim, estarei presente</option>
-              <option value="no">Infelizmente, não poderei comparecer</option>
-            </select>
-
-            <button class="button" type="submit">
-              Confirmar presença
-            </button>
-          </form>
-        </div>
-      </section>
     </main>
 
     <footer class="site-footer">

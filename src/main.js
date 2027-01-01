@@ -11,6 +11,9 @@ console.log(
 
 import { weddingConfig } from './data/wedding-config.js';
 import { supabase } from './services/supabase.js';
+import { initializeTabs } from './components/tabs.js';
+import { loadGifts } from './components/gifts-list.js';
+
 
 async function testSupabaseConnection() {
   const { data, error } = await supabase
@@ -150,9 +153,12 @@ function updateCountdown() {
     `${seconds} segundos`;
 }
 
-function initializePage() {
+async function initializePage() {
   updatePageContent();
   updateCountdown();
+  initializeTabs();
+
+  await loadGifts();
 
   setInterval(updateCountdown, 1000);
 }

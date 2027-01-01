@@ -295,3 +295,142 @@ h3 {
     grid-column: span 2;
   }
 }
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 1rem;
+}
+
+.tab-button {
+  border: 1px solid var(--color-primary, #684140);
+  border-radius: 999px;
+  padding: 0.75rem 1.25rem;
+  background: transparent;
+  color: var(--color-primary, #684140);
+  cursor: pointer;
+  font: inherit;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    transform 200ms ease;
+}
+
+.tab-button:hover {
+  transform: translateY(-2px);
+}
+
+.tab-button.is-active {
+  background: var(--color-primary, #684140);
+  color: #ffffff;
+}
+
+.tab-button:focus-visible {
+  outline: 3px solid var(--color-accent, #c99b8c);
+  outline-offset: 3px;
+}
+
+[data-tab-panel] {
+  animation: tab-panel-enter 250ms ease;
+}
+
+[data-tab-panel][hidden] {
+  display: none;
+}
+
+@keyframes tab-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gifts-section {
+  min-height: 70vh;
+  text-align: center;
+}
+
+.gifts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  text-align: left;
+}
+
+.gift-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-card, 1rem);
+  background: #ffffff;
+  box-shadow: var(
+    --shadow-soft,
+    0 0.5rem 1.5rem rgba(0, 0, 0, 0.08)
+  );
+}
+
+.gift-card__image {
+  display: block;
+  width: 100%;
+  height: 240px;
+  object-fit: contain;
+  background: #f8f5f2;
+}
+
+.gift-card__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.25rem;
+}
+
+.gift-card__title {
+  margin: 0 0 0.75rem;
+  color: var(--color-heading, #684140);
+  font-size: 1.15rem;
+}
+
+.gift-card__description {
+  margin: 0 0 1rem;
+  color: var(--color-muted, #6f625e);
+  line-height: 1.6;
+}
+
+.gift-card__price {
+  margin: auto 0 1rem;
+  color: var(--color-heading, #684140);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.gift-card__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  background: var(--color-primary, #684140);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+@media (min-width: 600px) {
+  .gifts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .gifts-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
